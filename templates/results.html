@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Interview Results</h1>
+
+    <div class="score-card">
+        <div class="score">{{ score }}/10</div>
+        <p>Your AI interview evaluation score</p>
+    </div>
+
+    <div class="feedback-section">
+        <h2>Strengths</h2>
+        <pre>{{ strengths }}</pre>
+    </div>
+
+    <div class="feedback-section">
+        <h2>Areas for Improvement</h2>
+        <pre>{{ weaknesses }}</pre>
+    </div>
+
+    <div class="feedback-section">
+        <h2>Suggestions</h2>
+        <pre>{{ suggestions }}</pre>
+    </div>
+
+    <div class="button-group">
+        <a href="/history">
+            <button>
+                View Interview History
+            </button>
+        </a>
+    
+        <a href="/">
+            <button>
+                Start Another Interview
+            </button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

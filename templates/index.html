@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Interview Simulator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Interview Simulator</h1>
+
+    <p class="subtitle">
+        Upload your resume and a job description to generate a personalised mock interview.
+    </p>
+
+    <form action="/upload"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label class="label">
+            Upload Resume (PDF)
+        </label>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf"
+            required>
+
+        <br><br>
+
+        <label class="label">
+            Paste Job Description
+        </label>
+
+        <textarea
+            name="job_description"
+            placeholder="Paste the job description here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Generate Interview Questions
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

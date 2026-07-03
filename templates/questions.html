@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mock Interview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Mock Interview</h1>
+
+    <form action="/evaluate" method="POST">
+
+        {% for question in questions.split('\n') %}
+            {% if question.strip() and ('?' in question) %}
+
+                <div class="question">
+                    <p>{{ question }}</p>
+
+                    <textarea
+                        name="answer{{ loop.index }}"
+                        placeholder="Type your answer here..."
+                        required></textarea>
+                </div>
+
+            {% endif %}
+        {% endfor %}
+
+        <button
+    type="submit"
+    onclick="this.innerText='Evaluating...'; this.disabled=true; this.form.submit();">
+    Submit Answers
+    </button>       
+
+    </form>
+
+</div>
+
+</body>
+</html>
